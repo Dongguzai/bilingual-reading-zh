@@ -21,6 +21,7 @@ function load(id) {
 }
 module.exports = load("./plugin");
 `;
-fs.writeFileSync(path.join(destination,"main.js"),'"use strict";\nconst components = {\n'+definitions+'\n};\n'+boot);
+const license = fs.readFileSync(path.join(__dirname,"LICENSE"),"utf8").trimEnd();
+fs.writeFileSync(path.join(destination,"main.js"),"/*!\n"+license+"\n*/\n"+'"use strict";\nconst components = {\n'+definitions+'\n};\n'+boot);
 for (const asset of ["manifest.json","styles.css","README.md","LICENSE"])
   fs.copyFileSync(path.join(__dirname,asset),path.join(destination,asset));

@@ -1,21 +1,22 @@
-MIT License
+双语翻译软件使用许可（非商业使用）
+版权 © 2026 Dongguzai
 
-Copyright (c) 2026 Dongguzai
+一、适用范围
+本许可适用于 Dongguzai（下称“作者”）以本许可发布的「双语翻译」插件，包括源代码、构建产物、安装包及随附文档（合称“本软件”）。本许可首次用于 2.0.3 版。
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+二、允许的使用
+作者授予使用者一项免费、非独占、不可转让、不可再许可的使用权，仅限非商业目的。使用者可为自身的非商业使用下载、安装、运行和研究本软件，并可为该目的在本地构建、修改和备份。复制时应保留版权和许可声明。使用者可以分享作者的官方仓库或发布页链接，供他人直接向作者获取本软件。
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+三、使用限制
+1. 禁止商业使用。未经作者另行书面许可，不得将本软件或其修改版用于商业经营、营利活动、收费服务或其他以获取商业利益为目的的用途。
+2. 禁止再分发。无论收费或免费，均不得向第三方提供本软件或其修改版的副本，包括转发安装包、转载源代码、提供镜像下载，或随其他产品、课程或服务一并分发。
+3. 禁止再许可。使用者不得将本许可或其中的任何权利转授第三方，亦不得以自己的名义或其他许可证授权第三方使用本软件或其修改版。
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+四、其他权利
+作者保留未在本许可中明确授予的权利。第三方软件和服务适用各自条款。用户的笔记和翻译内容不属于本许可所指的“本软件”。本许可尊重适用法律赋予使用者且不得以合同排除的权利，以及 GitHub 服务条款对其公开仓库站内功能（包括查看和 fork）规定的权限。
+
+五、版本
+2.0.2 版按 MIT 许可证发布。本许可不变更使用者依据该版 MIT 许可证取得的权利。
+
+六、免责声明
+本软件按现状提供。在适用法律允许的范围内，作者不提供明示或默示担保，亦不对因使用本软件产生的损失承担责任。
