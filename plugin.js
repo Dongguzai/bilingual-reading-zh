@@ -1,5 +1,5 @@
 "use strict";
-const { Plugin, PluginSettingTab, Setting, SecretComponent, Notice, TFolder } = require("obsidian");
+const { Plugin, PluginSettingTab, Setting, SecretComponent, Notice } = require("obsidian");
 const { createEngine, requestDirect, completionUrl } = require("./engine");
 const { TranslationQueue } = require("./queue");
 const { Reader } = require("./reader");
@@ -96,13 +96,15 @@ class ReadingSettings extends PluginSettingTab {
     el.appendChild(title);
     new Setting(el).setName("翻译范围").setDesc("只处理所选文件夹及其子文件夹。").addDropdown(field => {
       field.addOption("","请选择文件夹").addOption("/","整个仓库");
-      const folders=this.app.vault.getAllLoadedFiles().filter(f => f instanceof TFolder && f.path !== "/")
+      const folders=this.app.vault.getAllFolders(false)
         .map(f => f.path).sort((a,b) => a.localeCompare(b));
       if (draft.folder && draft.folder !== "/" && !folders.includes(draft.folder)) folders.push(draft.folder);
       for (const folder of folders) field.addOption(folder,folder);
       field.setValue(draft.folder).onChange(value => { draft.folder=value; });
     });
-    new Setting(el).setName("翻译方式").addDropdown(field => field
+    new Setting(el).setName("翻译方式").setDesc(draft.provider === "codex"
+      ? "测试或翻译时会启动本机 Codex，读取扩展清单以禁用扩展，并在系统临时目录写入响应格式文件。"
+      : "测试或翻译时会将待译文字直接发送到下方设置的 API 地址。").addDropdown(field => field
       .addOption("codex","本机已登录的 Codex").addOption("api","兼容 OpenAI 的 API")
       .setValue(draft.provider).onChange(value => { draft.provider=value; this.draw(); }));
     if (draft.provider === "api") {

@@ -42,11 +42,12 @@ async function findCodex() {
 function invoke(binary, args, directory, stdin, timeout) {
   return new Promise((resolve, reject) => {
     const child = execFile(binary, args, {
-      cwd: directory, timeout, killSignal: "SIGKILL", windowsHide: true,
+      cwd: directory, timeout, killSignal: "SIGKILL", windowsHide: true, shell: false,
       maxBuffer: 4 * 1024 * 1024, encoding: "utf8"
     }, (error, stdout, stderr) => {
       if (!error) { resolve(stdout); return; }
       // The CLI can echo source passages or local paths, so never display raw diagnostics.
+      if (error.code === "ERR_CHILD_PROCESS_STDIO_MAXBUFFER") return reject(new Error("Codex 输出过大。"));
       if (error.killed) return reject(new Error("Codex 翻译超时，请稍后重试。"));
       if (/login|log in|sign in|authentication|unauthorized|401/i.test(stderr))
         return reject(new Error("Codex 登录不可用，请先在本机登录后重试。"));
@@ -78,9 +79,8 @@ async function translateCodex(texts) {
   try {
     const inventory = await invoke(binary, ["--disable", "plugins", "mcp", "list", "--json"], dir, "", 12000);
     const serverFlags = disabledServers(inventory);
-    const input = path.join(dir, "schema.json");
-    const output = path.join(dir, "response.json");
-    await fs.writeFile(input, JSON.stringify(translationSchema), {mode: 0o600});
+    const schemaPath = path.join(dir, "schema.json");
+    await fs.writeFile(schemaPath, JSON.stringify(translationSchema), {mode: 0o600});
     // Ignore user tools/profiles while allowing the CLI to resolve its own login.
     // Typed -c feature overrides are forward-compatible across desktop CLI variants.
     const featureFlags = ["hooks", "plugins", "apps", "shell_tool", "unified_exec",
@@ -89,11 +89,10 @@ async function translateCodex(texts) {
     const args = ["exec", "--ephemeral", "--ignore-user-config", "--ignore-rules", "--skip-git-repo-check",
       "--sandbox", "read-only", "-c", 'approval_policy="never"', "-c", 'web_search="disabled"',
       ...featureFlags, ...serverFlags, "--color", "never", "--cd", dir,
-      "--output-schema", input, "--output-last-message", output, "-"];
+      "--output-schema", schemaPath, "-"];
     const payload = JSON.stringify(texts.map((source,id) => ({id,source})));
-    await invoke(binary, args, dir, instructions + "\n\n" + payload, 150000);
-    if ((await fs.stat(output)).size > 4 * 1024 * 1024) throw new Error("Codex 响应过大。");
-    return decodeItems(await fs.readFile(output, "utf8"), texts.length);
+    const response = await invoke(binary, args, dir, instructions + "\n\n" + payload, 150000);
+    return decodeItems(response, texts.length);
   } finally {
     await fs.rm(dir, {recursive: true, force: true});
   }
