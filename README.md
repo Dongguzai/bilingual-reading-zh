@@ -2,13 +2,13 @@
 
 在 Obsidian 阅读外语笔记时，每段简体中文译文显示在对应原文上方。标题、正文、列表和表格都可以对照阅读，原有的链接照常可点。译文只出现在阅读视图里，Markdown 原文可继续编辑。
 
-版本 **2.0.3**，适用于 **Obsidian 桌面端 1.11.4 及以上**。在普通仓库中即可使用，翻译服务由使用者自己选择。
+版本 **2.0.4**，适用于 **Obsidian 桌面端 1.11.4 及以上**。在普通仓库中即可使用，翻译服务由使用者自己选择。
 
 **授权范围**　仅供非商业使用，禁止再分发和再许可。欢迎分享[官方发布页](https://github.com/Dongguzai/bilingual-reading-zh/releases/latest)，让使用者自行下载。
 
 ## 从 GitHub Release 安装
 
-1. 打开 [2.0.3 发布页](https://github.com/Dongguzai/bilingual-reading-zh/releases/tag/2.0.3)，可直接下载并解压安装包。也可以从 **Assets** 分别下载 `main.js`、`manifest.json` 和 `styles.css` 这三个文件。
+1. 打开 [2.0.4 发布页](https://github.com/Dongguzai/bilingual-reading-zh/releases/tag/2.0.4)，可直接下载并解压安装包。也可以从 **Assets** 分别下载 `main.js`、`manifest.json` 和 `styles.css` 这三个文件。
 2. 在需要使用插件的 Obsidian 仓库打开 **设置 → 第三方插件**，允许使用第三方插件，点击文件夹图标打开插件目录。新建文件夹 `bilingual-reading-zh`，把三个文件直接放进去。使用默认配置目录时，入口文件的位置是 `.obsidian/plugins/bilingual-reading-zh/main.js`。
 3. 重新打开仓库，在第三方插件列表中启用 **双语翻译**，点击齿轮进入设置。
 
