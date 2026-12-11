@@ -110,6 +110,8 @@ const wait=t=>new Promise(r=>setTimeout(r,t));async function until(asyncFn,msg){
   const first=await boot();
   const defaultNote=first.openMarkdown(included);await wait(350);assert.deepEqual(requests,[]);assert.ok(defaultNote.textContent.includes(source));
   const tab=first.plugin.tab;tab.display();const settings=tab.containerEl;
+  assert.equal(manifest.name,'Bilingual Translation');
+  assert.equal(settings.querySelector('h2')?.textContent,'双语翻译');
   const set=(name,value)=>{const field=settings.querySelector('[data-name="'+name+'"] :is(select,input)');assert.ok(field,name);if(typeof value==='boolean')field.checked=value;else field.value=value;field.dispatchEvent(new first.doc.defaultView.Event('change'))};
   set('翻译范围','Inbox');set('翻译方式','api');set('API 地址','http://127.0.0.1:36000/v1');set('模型名','test-model');set('自动翻译',true);
   const save=[...settings.querySelectorAll('button')].find(b=>b.textContent==='保存设置');await save.onclick();

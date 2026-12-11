@@ -1,7 +1,7 @@
 {
   "id": "bilingual-reading-zh",
-  "name": "双语翻译",
-  "version": "2.0.4",
+  "name": "Bilingual Translation",
+  "version": "2.0.5",
   "minAppVersion": "1.11.4",
   "description": "在阅读视图中按段对照简体中文译文和外语原文，支持本机 Codex 和兼容 OpenAI 的模型服务.",
   "author": "Dongguzai",

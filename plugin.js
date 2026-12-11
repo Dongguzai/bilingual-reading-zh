@@ -46,7 +46,7 @@ class BilingualPlugin extends Plugin {
     this.addCommand({id:"toggle-reading",name:"暂停或恢复自动翻译",callback:async () => {
       const next = {...this.settings, enabled:!this.settings.enabled};
       if (next.enabled && !next.folder) {
-        new Notice("请先在「双语翻译」设置中选择翻译文件夹和服务。");
+        new Notice("请先打开 Bilingual Translation 的设置，选择翻译文件夹和服务。");
         return;
       }
       try { await this.configure(next); new Notice(next.enabled ? "已恢复自动翻译" : "已暂停自动翻译"); }
@@ -91,6 +91,9 @@ class ReadingSettings extends PluginSettingTab {
   draw() {
     const el=this.containerEl, draft=this.draft;
     el.empty();
+    const title = el.ownerDocument.createElement("h2");
+    title.textContent = "双语翻译";
+    el.appendChild(title);
     new Setting(el).setName("翻译范围").setDesc("只处理所选文件夹及其子文件夹。").addDropdown(field => {
       field.addOption("","请选择文件夹").addOption("/","整个仓库");
       const folders=this.app.vault.getAllLoadedFiles().filter(f => f instanceof TFolder && f.path !== "/")
