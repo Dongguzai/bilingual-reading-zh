@@ -1,0 +1,13 @@
+{
+  "name": "bilingual-reading-zh",
+  "version": "2.0.2",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs dist/bilingual-reading-zh",
+    "test": "node --test *.test.cjs && npm run build && node vault.test-runner.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,22 @@
+.bilingual-reader-translation {
+  display: block;
+  margin-block: .35em .15em;
+  color: var(--text-normal);
+  font-size: inherit;
+  line-height: var(--line-height-normal);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.bilingual-reader-translation[hidden] { display: none; }
+.bilingual-reader-translation[data-state="ready"]::before {
+  content: "译";
+  margin-inline-end: .5em;
+  font: 500 var(--font-ui-smaller) var(--font-interface);
+  color: var(--text-accent);
+}
+.bilingual-reader-translation[data-state="pending"],
+.bilingual-reader-translation[data-state="error"] {
+  font: var(--font-ui-small) var(--font-interface);
+  color: var(--text-muted);
+}
+.bilingual-reader-translation button { font: inherit; }
